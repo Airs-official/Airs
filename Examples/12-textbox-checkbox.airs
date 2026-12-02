@@ -16,4 +16,7 @@ label = drawLabel()
 label.Position = (250,280)
 label.Size = (300,45)
 label.Text = "Your controls are ready!"
+While (!CloseCommand) {
+    
+}
 KeepOpen()

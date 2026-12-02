@@ -4,6 +4,7 @@ app.Title = "AIR Master Dashboard"
 app.Size = (900,650)
 app.BgColour = Rgb(15,15,30)
 
+
 sidebar = drawFrame()
 sidebar.Position = (0,0)
 sidebar.Size = (200,650)
@@ -40,4 +41,6 @@ button.Position = (300,350)
 button.Size = (250,60)
 button.Text = "Start"
 button.BgColour = Rgb(0,150,255)
-KeepOpen()
+while (!CloseCommand) {
+    
+}

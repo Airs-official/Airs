@@ -14,4 +14,7 @@ heading.Size = (300,50)
 heading.Text = "Welcome to AIR!"
 heading.TextColor = Rgb(0,255,255)
 heading.FontSize = 28
+While (!CloseCommand) {
+    
+}
 KeepOpen()

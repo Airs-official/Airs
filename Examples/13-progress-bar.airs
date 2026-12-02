@@ -2,11 +2,21 @@
 app = SetDisplay()
 app.Title = "Progress Bar"
 
+x = 50
+
 progress = drawProgressBar()
 progress.Position = (200,250)
 progress.Size = (400,35)
 progress.Min = 0
 progress.Max = 100
-progress.Value = 75
+progress.Value = 0
 progress.FillColor = Rgb(0,255,120)
-KeepOpen()
+
+While (!CloseCommand) {
+    x += 0.5
+    if (x > 100) {
+        x = 0
+    }
+    progress.Value = x
+}
+

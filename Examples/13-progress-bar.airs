@@ -1,0 +1,12 @@
+// Lesson 13: Progress bar
+app = SetDisplay()
+app.Title = "Progress Bar"
+
+progress = drawProgressBar()
+progress.Position = (200,250)
+progress.Size = (400,35)
+progress.Min = 0
+progress.Max = 100
+progress.Value = 75
+progress.FillColor = Rgb(0,255,120)
+KeepOpen()

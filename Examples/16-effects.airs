@@ -1,0 +1,7 @@
+// Lesson 16: Visual effects
+app = SetDisplay()
+app.Title = "AIR Effects"
+
+SpawnParticles(450,300,40,Rgb(0,200,255))
+CameraShake(5,0.2)
+KeepOpen()

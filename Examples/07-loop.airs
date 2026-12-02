@@ -1,0 +1,8 @@
+// Lesson 7: Repeat a block
+var count = 1
+
+loop (5) {
+    Write("Hello number " + count)
+    count++
+}
+KeepOpen()

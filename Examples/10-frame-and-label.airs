@@ -1,0 +1,17 @@
+// Lesson 10: Draw a frame and label
+app = SetDisplay()
+app.Title = "My First GUI"
+
+panel = drawFrame()
+panel.Position = (250,150)
+panel.Size = (400,250)
+panel.BgColour = Rgb(40,40,65)
+panel.CornerRadius = 15
+
+heading = drawLabel()
+heading.Position = (300,180)
+heading.Size = (300,50)
+heading.Text = "Welcome to AIR!"
+heading.TextColor = Rgb(0,255,255)
+heading.FontSize = 28
+KeepOpen()

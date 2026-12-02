@@ -1,0 +1,14 @@
+// Lesson 5: Conditions
+var score = 85
+
+if (score >= 90) {
+    Write("Grade: A")
+}
+elseif (score >= 75) {
+    Write("Grade: B")
+}
+else {
+    Write("Keep practising!")
+}
+
+KeepOpen()

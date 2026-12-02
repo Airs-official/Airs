@@ -1,0 +1,10 @@
+// Lesson 11: Create a button
+app = SetDisplay()
+app.Title = "Button Example"
+
+button = drawButton()
+button.Position = (300,250)
+button.Size = (200,60)
+button.Text = "Click Me!"
+button.BgColour = Rgb(0,150,255)
+KeepOpen()

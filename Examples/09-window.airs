@@ -1,0 +1,7 @@
+// Lesson 9: Create a window
+app = SetDisplay()
+app.Title = "My AIR Application"
+app.Size = (900,650)
+app.BgColour = Rgb(25,25,40)
+app.Resizable = true
+KeepOpen()

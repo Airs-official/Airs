@@ -1,0 +1,6 @@
+// Lesson 3: Ask for text input
+var username = ""
+ask("What is your name? ", username)
+
+Write("Hello, " + username + "!")
+KeepOpen()

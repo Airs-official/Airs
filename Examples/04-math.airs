@@ -1,0 +1,14 @@
+// Lesson 4: Arithmetic
+var a = 20
+var b = 5
+
+var addition = a + b
+var subtraction = a - b
+var multiplication = a * b
+var division = a / b
+
+Write("Addition: " + addition)
+Write("Subtraction: " + subtraction)
+Write("Multiplication: " + multiplication)
+Write("Division: " + division)
+KeepOpen()

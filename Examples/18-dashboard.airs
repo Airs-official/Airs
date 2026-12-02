@@ -1,0 +1,43 @@
+// Lesson 18: Colourful dashboard
+app = SetDisplay()
+app.Title = "AIR Master Dashboard"
+app.Size = (900,650)
+app.BgColour = Rgb(15,15,30)
+
+sidebar = drawFrame()
+sidebar.Position = (0,0)
+sidebar.Size = (200,650)
+sidebar.BgColour = Rgb(25,25,55)
+
+title = drawLabel()
+title.Position = (230,30)
+title.Size = (600,60)
+title.Text = "AIR DASHBOARD"
+title.TextColor = Rgb(0,255,255)
+title.FontSize = 32
+
+card1 = drawFrame()
+card1.Position = (240,130)
+card1.Size = (250,150)
+card1.BgColour = Rgb(50,30,90)
+card1.CornerRadius = 15
+
+card2 = drawFrame()
+card2.Position = (520,130)
+card2.Size = (250,150)
+card2.BgColour = Rgb(20,80,100)
+card2.CornerRadius = 15
+
+welcome = drawLabel()
+welcome.Position = (260,160)
+welcome.Size = (220,50)
+welcome.Text = "Welcome!"
+welcome.TextColor = Rgb(255,255,255)
+welcome.FontSize = 25
+
+button = drawButton()
+button.Position = (300,350)
+button.Size = (250,60)
+button.Text = "Start"
+button.BgColour = Rgb(0,150,255)
+KeepOpen()

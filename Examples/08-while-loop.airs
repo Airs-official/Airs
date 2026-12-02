@@ -1,0 +1,8 @@
+// Lesson 8: While loop
+var number = 1
+
+while (number <= 5) {
+    Write("Number: " + number)
+    number++
+}
+KeepOpen()

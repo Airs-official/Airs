@@ -1,0 +1,19 @@
+// Lesson 17: Console calculator
+Write("===== AIR CALCULATOR =====")
+
+var first = ""
+var second = ""
+
+ask("Enter first number: ", first)
+ask("Enter second number: ", second)
+
+var sum = first + second
+var difference = first - second
+var product = first * second
+var quotient = first / second
+
+Write("Addition: " + sum)
+Write("Subtraction: " + difference)
+Write("Multiplication: " + product)
+Write("Division: " + quotient)
+KeepOpen()

@@ -1,0 +1,12 @@
+// Lesson 15: Move a graphical object
+app = SetDisplay()
+app.Title = "Movement Example"
+
+box = drawFrame()
+box.Position = (100,200)
+box.Size = (100,100)
+box.BgColour = Rgb(255,0,100)
+
+box.Position.x += 100
+box.Position.y += 50
+KeepOpen()

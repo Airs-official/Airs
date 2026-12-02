@@ -1,0 +1,47 @@
+// Load the rendering module
+loadlibrary(Render)
+
+// Configure the main window
+mainWindow = SetDisplay()
+mainWindow.Title = "Air Engine Demo"
+mainWindow.Size = (800, 600)
+mainWindow.BgColour = Rgb(25, 25, 35)
+mainWindow.Resizable = false
+SetMaxFps(10000)
+
+// Set starting coordinates (keep "xpos" exact so Position.x += updates it)
+var xpos = 50
+var ypos = 260
+
+// Create the player square
+playerBox = drawFrame()
+playerBox.Size = (80, 80)
+playerBox.Position = (xpos, ypos)
+playerBox.corner = round
+
+// Create the FPS counter label
+fpsCounter = drawLabel()
+fpsCounter.Font = Arial
+fpsCounter.FontSize = 20
+fpsCounter.BgTransparency = 100
+fpsCounter.Text = GetFps()
+fpsCounter.Position = (10, 50)
+
+// Create the on-screen title label
+statusLabel = drawLabel()
+statusLabel.Font = Arial
+statusLabel.FontSize = 24
+statusLabel.BgTransparency = 100
+statusLabel.Text = "Air Engine Running!"
+
+// Main game loop
+while (!CloseCommand) {
+    fpsCounter.Text = GetFps()
+    playerBox.Position.x += 200 * GetDelta()
+
+    // Wrap the player back to the left edge when it exits the screen
+    if (xpos > 800) {
+        xpos = -80
+        playerBox.Position = (xpos, ypos)
+    }
+}

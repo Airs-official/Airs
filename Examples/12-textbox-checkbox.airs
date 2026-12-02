@@ -1,0 +1,19 @@
+// Lesson 12: Textbox and checkbox
+app = SetDisplay()
+app.Title = "AIR Controls"
+
+inputBox = drawTextBox()
+inputBox.Position = (250,150)
+inputBox.Size = (300,45)
+inputBox.PlaceholderText = "Enter your name"
+
+check = drawCheckBox()
+check.Position = (250,220)
+check.Size = (35,35)
+check.Checked = true
+
+label = drawLabel()
+label.Position = (250,280)
+label.Size = (300,45)
+label.Text = "Your controls are ready!"
+KeepOpen()

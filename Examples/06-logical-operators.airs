@@ -1,0 +1,11 @@
+// Lesson 6: Logical operators
+var age = 18
+var score = 80
+
+if (age >= 18 && score >= 50) {
+    Write("Both conditions are true!")
+}
+else {
+    Write("One or more conditions are false.")
+}
+KeepOpen()

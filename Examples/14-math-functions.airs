@@ -1,0 +1,15 @@
+// Lesson 14: Math functions
+var number = 144
+
+var root = sqrt(number)
+var absolute = abs(-50)
+var largest = max(20,80)
+var smallest = min(20,80)
+var power = pow(2,5)
+
+Write("Square root: " + root)
+Write("Absolute: " + absolute)
+Write("Maximum: " + largest)
+Write("Minimum: " + smallest)
+Write("Power: " + power)
+KeepOpen()

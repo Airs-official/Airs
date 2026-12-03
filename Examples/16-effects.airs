@@ -1,12 +1,247 @@
-var variable = "World"
-Write("Hello, " + variable)
-loadlibrary(Render)
-var app = SetDisplay()
-app.Title = "My AIR Application"
-app.Size = (900,650)
-app.BgColour = Rgb(25,25,40)
-app.MaxFps = 60
 
-while (!CloseCommand) {
-    // Update logic here
+// ============================================
+// AIR 1.2.0 - EVERYTHING SHOWCASE
+// Company: Airs
+// File: test.airs
+// ============================================
+
+// 1. VARIABLES
+var appName = "Airs Showcase"
+var version = "1.2.0"
+var score = 100
+var speed = 5
+var count = 0
+var enabled = true
+
+// 2. OUTPUT
+Write("================================")
+Write("       WELCOME TO AIR")
+Write("================================")
+Write(appName)
+Write(version)
+Write("Starting AIR showcase...")
+
+// 3. INPUT
+ask("Enter your name: ")
+
+// 4. MATH
+var a = 20
+var b = 10
+var sum = a + b
+var difference = a - b
+var product = a * b
+var quotient = a / b
+var remainder = a % b
+var power = pow(2, 3)
+
+Write(sum)
+Write(difference)
+Write(product)
+Write(quotient)
+Write(remainder)
+Write(power)
+
+// 5. CONDITIONS
+if (score >= 100) {
+    Write("Excellent score!")
+} elseif (score >= 50) {
+    Write("Good score!")
+} else {
+    Write("Keep practicing!")
 }
+
+// 6. LOOPS
+loop (3) {
+    Write("AIR repeat loop")
+}
+
+var i = 0
+While (i < 3) {
+    Write(i)
+    i++
+}
+
+// 7. RANDOM
+var randomNumber = Random(1, 100)
+Write(randomNumber)
+
+// 8. LIBRARY
+loadlibrary("console.dll")
+
+// 9. WINDOW
+var win = SetDisplay()
+win.Title = "Airs - Everything Showcase"
+win.Size = (900, 650)
+win.BgColour = Rgb(20, 25, 40)
+win.Resizable = true
+
+// 10. LABEL
+var title = drawLabel()
+title.Position = (250, 30)
+title.Text = "AIR 1.2.0 SHOWCASE"
+title.Font = "Arial"
+title.FontSize = 30
+title.TextColor = Rgb(255, 255, 255)
+
+// 11. FRAME
+var frame = drawFrame()
+frame.Position = (100, 100)
+frame.Size = (700, 450)
+frame.BgColour = Rgb(35, 45, 65)
+frame.Visible = true
+frame.Thickness = 2
+frame.CornerRadius = 12
+frame.ZIndex = 1
+
+// 12. BUTTON
+var button = drawButton()
+button.Position = (150, 180)
+button.Size = (200, 50)
+button.Text = "CLICK ME"
+button.Parent = frame
+
+// 13. TEXTBOX
+var textbox = drawTextBox()
+textbox.Position = (150, 250)
+textbox.PlaceholderText = "Enter something..."
+textbox.Parent = frame
+
+// 14. CHECKBOX
+var checkbox = drawCheckBox()
+checkbox.Position = (150, 320)
+checkbox.Checked = true
+checkbox.Parent = frame
+
+// 15. SLIDER
+var slider = drawSlider()
+slider.Position = (400, 180)
+slider.Min = 0
+slider.Max = 100
+slider.Value = 50
+slider.Parent = frame
+
+// 16. PROGRESS BAR
+var progress = drawProgressBar()
+progress.Position = (400, 260)
+progress.Value = 50
+progress.FillColor = Rgb(0, 220, 120)
+progress.Parent = frame
+
+// 17. CIRCLE
+var circle = drawCircle()
+circle.Position = (450, 350)
+circle.Parent = frame
+
+// 18. IMAGE
+var picture = drawImage("image.bmp")
+picture.Position = (600, 350)
+picture.Parent = frame
+
+// 19. EFFECTS
+var corner = frame.addeffect(UICorner)
+var stroke = frame.addeffect(UIStroke)
+var gradient = frame.addeffect(UIGradient)
+var layout = frame.addeffect(UIListLayout)
+var grid = frame.addeffect(UIGridLayout)
+var padding = frame.addeffect(UIPadding)
+
+// 20. EFFECT PROPERTIES
+gradient.Color1 = Rgb(0, 100, 255)
+gradient.Color2 = Rgb(150, 0, 255)
+gradient.Rotation = 45
+
+layout.FillDirection = Horizontal
+layout.Padding = 10
+layout.HorizontalAlignment = Center
+
+grid.CellSize = (100, 100)
+grid.CellPadding = (10, 10)
+
+padding.PaddingTop = 10
+padding.PaddingBottom = 10
+padding.PaddingLeft = 10
+padding.PaddingRight = 10
+
+// 21. WINDOW LOOP
+While (!CloseCommand) {
+    SpawnParticles(300, 200, 20, Rgb(255, 220, 80))
+    // FPS
+    var fps = GetFps()
+    var delta = GetDelta()
+
+    // MOUSE
+    var mx = MouseX()
+    var my = MouseY()
+
+    // BUTTON INPUT
+    if (MouseClicked(button)) {
+        Write("Button clicked!")
+        score++
+    }
+
+    // MOUSE HOVER
+    if (MouseHover(button)) {
+        Write("Mouse hovering over button")
+    }
+
+    // CHECKBOX
+    if (checkbox.Checked) {
+        Write("Checkbox enabled")
+    }
+
+    // SLIDER
+    var sliderValue = slider.Value
+
+    // KEYBOARD
+    if (KeyPressed(SPACE)) {
+        Write("Space pressed!")
+    }
+
+    if (KeyDown(A)) {
+        Write("A is being held")
+    }
+
+    // MOVEMENT
+    if (KeyDown(RIGHT)) {
+        circle.Position.x += speed
+    }
+
+    if (KeyDown(LEFT)) {
+        circle.Position.x -= speed
+    }
+
+    if (KeyDown(UP)) {
+        circle.Position.y -= speed
+    }
+
+    if (KeyDown(DOWN)) {
+        circle.Position.y += speed
+    }
+
+    // COLLISION
+    if (Collides(circle, button)) {
+        Write("Collision!")
+    }
+}
+
+// 22. PARTICLES
+
+
+// 23. CAMERA
+
+
+// 24. SOUND
+PlaySound("sound.wav")
+
+// 25. FILE MODULE EXAMPLES
+// Native exports - not regular AIR script commands.
+// Test these separately through the C runtime/module API.
+
+// 26. DESTROY
+Destroy(circle)
+
+// 27. FINISH
+Write("================================")
+Write("AIR SHOWCASE FINISHED")
+Write("================================")
+KeepOpen()

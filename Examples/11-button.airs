@@ -7,8 +7,10 @@ button.Position = (300,250)
 button.Size = (200,60)
 button.Text = "Click Me!"
 button.BgColour = Rgb(0,150,255)
-
+if (MouseClicked(button)) {
+    print("Button clicked!")
+}
 While (!CloseCommand) {
-    
+   
 }
 KeepOpen()

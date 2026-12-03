@@ -1,11 +1,12 @@
-// Lesson 16: Visual effects
-app = SetDisplay()
-app.Title = "AIR Effects"
-SetFps(60)
+var variable = "World"
+Write("Hello, " + variable)
+loadlibrary(Render)
+var app = SetDisplay()
+app.Title = "My AIR Application"
+app.Size = (900,650)
+app.BgColour = Rgb(25,25,40)
+app.MaxFps = 60
 
-
-
-CameraShake(5,0.2)
 while (!CloseCommand) {
-    SpawnParticles(450,300,1,Rgb(0,200,255))
+    // Update logic here
 }

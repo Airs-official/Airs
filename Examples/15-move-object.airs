@@ -8,8 +8,8 @@ box.Size = (100,100)
 box.BgColour = Rgb(255,0,100)
 
 while (!CloseCommand) {
-    box.Position.x += 1
-    box.Position.y += 0.5
+    box.Position.x += 2
+    box.Position.y += 1
 }
 
 

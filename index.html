@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIRS — Official | Build Games in AIRS Language</title>
+<meta name="description" content="AIRS is a simple, fast language to build games. Write .airs file, compile with AIGA, ship Game.exe.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070710;--card:#12121f;--line:#23233a;--pri:#7c5cff;--pri2:#00e5ff;--txt:#fff;--mut:#a7a7c2}
+body{background:var(--bg);color:var(--txt);font-family:Inter,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
+.logo span{width:36px;height:36px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;border-radius:10px;font-size:18px}
+.nav-links{display:flex;gap:24px;color:var(--mut);font-size:14px;font-weight:600}
+.nav-links a:hover{color:#fff}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;border:none;cursor:pointer}
+.btn-ghost{background:#1a1a2e;border:1px solid var(--line);color:#fff}
+/* HERO */
+.hero{padding:140px 0 60px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 70%);top:-100px;left:50%;transform:translateX(-50%);filter:blur(20px);z-index:-1}
+.badge{display:inline-block;background:#1a1a2e;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:12px;color:var(--mut);margin-bottom:20px}
+.badge b{color:#00ff9d}
+.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.02;font-weight:900;letter-spacing:-2px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:620px;margin:20px auto 28px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.code-box{background:#0d0d1a;border:1px solid var(--line);border-radius:16px;max-width:680px;margin:34px auto 0;text-align:left;overflow:hidden}
+.code-head{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.dot{width:11px;height:11px;border-radius:50%}
+.code-head small{margin-left:8px;color:var(--mut);font-family:JetBrains Mono}
+pre{padding:18px;font-family:JetBrains Mono;font-size:14px;line-height:1.7;overflow-x:auto;color:#d8d8ff}
+pre .c{color:#6b6b8a}.g{color:#00ff9d}.y{color:#ffd166}.p{color:#7c5cff}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:50px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.stat b{font-size:28px}.stat span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+/* SECTION */
+section{padding:60px 0}
+h2{font-size:36px;font-weight:900;letter-spacing:-1px;margin-bottom:12px}
+.sub{color:var(--mut);line-height:1.6;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:18px;margin:12px 0 8px}.card p{color:var(--mut);font-size:14px;line-height:1.6}
+.icon{font-size:28px}
+/* INSTALL */
+.install{background:linear-gradient(180deg,#12121f,#0a0a15);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.step{background:#0d0d1a;border:1px solid var(--line);border-radius:18px;padding:22px}
+.step b{font-size:32px;color:var(--pri)}
+.step h3{margin:10px 0 8px}.step p{color:var(--mut);font-size:14px;line-height:1.6}
+.cmd{background:#000;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:JetBrains Mono;font-size:13px;margin-top:12px;color:#00ff9d}
+/* CODE EXAMPLE */
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+@media(max-width:800px){.grid,.steps,.stats,.example-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero{padding-top:120px}}
+@media(max-width:520px){.grid,.steps,.stats,.example-grid{grid-template-columns:1fr}}
+/* FOOTER */
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+</head>
+<body>
+
+<nav><div class="container nav-in">
+  <a class="logo" href="#"><span>A</span> AIRS <small style="font-size:11px;color:#a7a7c2;font-weight:600;margin-top:4px">OFFICIAL</small></a>
+  <div class="nav-links"><a href="#features">Features</a><a href="#install">Install</a><a href="#code">Code</a><a href="#aiga">AIGA</a><a href="#download">Download</a></div>
+  <a class="btn" href="#download">Download Installer ↓</a>
+</div></nav>
+
+<header class="hero"><div class="container">
+  <div class="badge">✦ <b>v2.1.2 LIVE</b> &nbsp;•&nbsp; No Console • No Lag • MaxWin</div>
+  <h1>Build Games<br>with <em>AIRS Language</em></h1>
+  <p>AIRS is a simple, fast language for games. Write one <b style="color:#fff">.airs</b> file, compile with <b style="color:#fff">AIGA</b>, ship one <b style="color:#fff">Game.exe</b>. No setup. No compile hell.</p>
+  <div class="hero-btns">
+    <a class="btn" href="#download">⬇ Download AIGA-Setup.exe</a>
+    <a class="btn btn-ghost" href="#code">See Code →</a>
+  </div>
+
+  <div class="code-box">
+    <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>Terminal — Windows</small></div>
+    <pre><span class="c"># 1. Install from Assets, open Terminal</span>
+<span class="g">airs -v</span>          <span class="c"># AIRS v1.0.0</span>
+<span class="g">aiga -version</span>    <span class="c"># AIGA v2.1.0</span>
+
+<span class="c"># 2. Build your game</span>
+<span class="y">aiga</span> game.airs <span class="p">-o</span> Game.exe <span class="p">-nc -maxwin 1</span>
+
+<span class="c"># 3. Run it</span>
+<span class="y">Game.exe</span></pre>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>2 Files</b><span>Only aiga + .airs needed</span></div>
+    <div class="stat"><b>1 Click</b><span>Installer adds PATH</span></div>
+    <div class="stat"><b>60s</b><span>Auto-kill if game hangs</span></div>
+    <div class="stat"><b>0 Console</b><span>With -nc, clean window</span></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="container">
+  <h2>Why AIRS?</h2><p class="sub">Made for beginners who want to ship a real .exe game, not fight with compilers.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">⚡</div><h3>Super Simple</h3><p>If you can write print + loop, you can make a game in AIRS. No C++, no engine setup.</p></div>
+    <div class="card"><div class="icon">📦</div><h3>One File Game</h3><p>Your whole game becomes one Game.exe. Send it to friends, they just double-click.</p></div>
+    <div class="card"><div class="icon">🎮</div><h3>Real Game Window</h3><p>With -nc, no black console. Only your game window opens. Clean, professional.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>MaxWin Protection</h3><p>-maxwin 1 stops 10 windows stacking and freezing your PC. Safe by default.</p></div>
+    <div class="card"><div class="icon">🎨</div><h3>Custom Icon + Name</h3><p>Add your icon, app name, company, description with one command.</p></div>
+    <div class="card"><div class="icon">🪟</div><h3>Windows 10 / 11</h3><p>Built for Windows. Works on any Windows 10/11 PC, 64-bit.</p></div>
+  </div>
+</div></section>
+
+<section id="install" class="install"><div class="container">
+  <h2>Install in 30 Seconds</h2><p class="sub">No compile. No PATH setup by hand. Installer does everything.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Download Installer</h3><p>Go to GitHub Releases → Assets → Download <b style="color:#fff">AIGA-Setup.exe</b></p><div class="cmd">⬇ AIGA-Setup.exe</div></div>
+    <div class="step"><b>02</b><h3>Install Language</h3><p>Run installer → Next → Install → Finish. It adds <b style="color:#fff">airs</b> + <b style="color:#fff">aiga</b> to PATH.</p><div class="cmd">Next → Install → Finish</div></div>
+    <div class="step"><b>03</b><h3>Verify in Terminal</h3><p>Open new Terminal and check versions.</p><div class="cmd">airs -v<br>aiga -version</div></div>
+  </div>
+  <p style="color:#a7a7c2;font-size:13px;margin-top:16px">If it says "not recognized", close terminal and open again — PATH needs refresh.</p>
+</div></section>
+
+<section id="code"><div class="container">
+  <h2>Your First Game</h2><p class="sub">Create <b style="color:#fff">game.airs</b> and paste this:</p>
+  <div class="example-grid">
+    <div class="code-box" style="margin:0">
+      <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>game.airs</small></div>
+      <pre><span class="c"># AIRS — My First Game</span>
+<span class="p">print</span> <span class="y">"Welcome to AIRS!"</span>
+<span class="p">print</span> <span class="y">"Press any key..."</span>
+
+<span class="p">let</span> score = <span class="y">0</span>
+<span class="p">loop</span> <span class="y">10</span> {
+  score = score + <span class="y">1</span>
+  <span class="p">print</span> score
+}
+<span class="p">print</span> <span class="y">"Game Over!"</span></pre>
+    </div>
+    <div class="code-box" style="margin:0">
+      <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>Terminal</small></div>
+      <pre><span class="c"># Build</span>
+<span class="g">aiga game.airs -o Game.exe -nc -maxwin 1</span>
+
+<span class="c"># Output</span>
+[AIGA] Done! -&gt; Game.exe
+[AIGA] No console, MaxWin: 1
+
+<span class="c"># Run</span>
+<span class="y">Game.exe</span>  <span class="c"># Only game window, no console</span></pre>
+    </div>
+  </div>
+</div></section>
+
+<section id="aiga"><div class="container">
+  <h2>AIGA Compiler — All Flags</h2>
+  <div class="code-box" style="max-width:100%">
+    <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>aiga --help</small></div>
+    <pre>aiga game.airs -o Game.exe -icon game.ico -nc -maxwin 2 -compress -admin -run
+
+-o &lt;file&gt;       Output exe name
+-icon &lt;file&gt;    .ico icon
+-nc              No console (GUI)
+-c               Show console
+-maxwin &lt;int&gt;   Max windows (0-10, default 1)
+-compress        Compress with UPX
+-admin           Require Administrator
+-run             Run after build
+-name &lt;name&gt;    App name
+-company &lt;name&gt; Company name
+-desc &lt;text&gt;   Description
+-debug           Debug build
+-v               Verbose logs
+-version         Show version</pre>
+  </div>
+</div></section>
+
+<section id="download" style="text-align:center"><div class="container">
+  <h2 style="font-size:44px">Start Building Today</h2>
+  <p class="sub" style="margin:0 auto">Download installer, run <b style="color:#fff">airs -v</b> and <b style="color:#fff">aiga -version</b>, and ship your first Game.exe in 1 minute.</p>
+  <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn" style="padding:14px 28px;font-size:16px" href="https://github.com/your-username/airs/releases" target="_blank">⬇ Download AIGA-Setup.exe</a>
+    <a class="btn btn-ghost" style="padding:14px 28px" href="https://github.com/your-username/airs" target="_blank">⭐ GitHub</a>
+  </div>
+  <p style="color:#a7a7c2;font-size:13px;margin-top:16px">Windows 10 / 11 • 64-bit • Free</p>
+</div></section>
+
+<footer><div class="container foot">
+  <div><b style="color:#fff">AIRS</b> — Official Project • Made for game makers</div>
+  <div><a href="#install">Install</a> &nbsp;•&nbsp; <a href="#code">Docs</a> &nbsp;•&nbsp; <a href="https://github.com/your-username/airs" target="_blank">GitHub</a></div>
+  <div>© 2026 AIRS Official. All rights reserved.</div>
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+1 ICON "D:/Document/Scripts/compilers/air/Game.ico"
+1 24 "_admin.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN BLOCK "StringFileInfo" BEGIN BLOCK "040904b0" BEGIN
+VALUE "FileDescription", "Game"
+VALUE "CompanyName", "AIGA"
+VALUE "ProductName", "Game"
+END END END END

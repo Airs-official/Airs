@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | AIRS Official</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="cityCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="auth-area" id="authArea">
+      <a href="index.html" class="btn btn-outline">← Home</a>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" id="strikeBtn" title="Trigger Red Lightning">⚡ Storm</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="nav-drawer" id="navDrawer">
+    <div class="drawer-header">
+      <span class="brand-tag">AIRS OFFICIAL</span>
+      <button class="close-drawer" id="closeDrawer">&times;</button>
+    </div>
+    <nav class="drawer-groups">
+      <div class="menu-group">
+        <h4>Codes</h4>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer">
+          Airs Coding Language ↗
+        </a>
+      </div>
+      <div class="menu-group">
+        <h4>Docs</h4>
+        <a href="docs.html">AIR 1.4.0 Reference &amp; CLI Builder</a>
+      </div>
+      <div class="menu-group">
+        <h4>About Us</h4>
+        <a href="about.html" class="active-link">Company Overview</a>
+      </div>
+      <div class="menu-group">
+        <h4>Account and Security</h4>
+        <a href="account.html">Profile &amp; Security Settings</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="hero-container">
+    <div class="glass-card hero-card">
+      <div class="badge">● ABOUT THE STUDIO</div>
+      <h1>About <span class="red-glow">AIRS Official</span></h1>
+      <p class="company-desc">
+        Founded to eliminate setup friction in game development, <strong>AIRS Official</strong> builds programming languages, standalone compilers, and interactive software. With <strong>AIR 1.4.0</strong> and the <strong>AIGA</strong> compiler, creators go from a single <code>.airs</code> script to a playable <code>Game.exe</code> in seconds.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Visit AIRS Language Portal ↗
+        </a>
+        <a href="docs.html" class="btn btn-outline">
+          View AIR 1.4.0 Docs
+        </a>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3>⚡ Language Engineering</h3>
+          <p>Creators of the AIR 1.4.0 programming language with native 2D rendering, UI layouts, and particle effects.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🎮 Game Development</h3>
+          <p>Focused on lightweight tools, fast iteration, and zero-dependency Windows executable builds.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🛡️ Built-in Protection</h3>
+          <p>Features like <code>-maxwin</code> window limits and 60-second hang protection keep every build safe.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

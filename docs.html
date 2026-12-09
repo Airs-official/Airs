@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIR 1.4.0 Docs | AIRS Official</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="cityCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="auth-area" id="authArea">
+      <a href="index.html" class="btn btn-outline">← Home</a>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" id="strikeBtn" title="Trigger Red Lightning">⚡ Storm</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="nav-drawer" id="navDrawer">
+    <div class="drawer-header">
+      <span class="brand-tag">AIRS OFFICIAL</span>
+      <button class="close-drawer" id="closeDrawer">&times;</button>
+    </div>
+    <nav class="drawer-groups">
+      <div class="menu-group">
+        <h4>Codes</h4>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer">Airs Coding Language ↗</a>
+      </div>
+      <div class="menu-group">
+        <h4>Docs</h4>
+        <a href="docs.html" class="active-link">AIR 1.4.0 Reference &amp; CLI Builder</a>
+      </div>
+      <div class="menu-group">
+        <h4>About Us</h4>
+        <a href="about.html">Company Overview</a>
+      </div>
+      <div class="menu-group">
+        <h4>Account and Security</h4>
+        <a href="account.html">Profile &amp; Security Settings</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="hero-container">
+    <div class="glass-card hero-card" style="max-width: 960px;">
+      <div class="badge">● AIR 1.4.0 DOCUMENTATION</div>
+      <h1>AIR 1.4.0 <span class="red-glow">Language &amp; Compiler</span></h1>
+      <p class="company-desc">
+        Complete syntax reference for <strong>AIR 1.4.0</strong> plus an interactive <strong>AIGA</strong> command builder.
+      </p>
+
+      <!-- Interactive CLI Builder -->
+      <div class="playground-box">
+        <div class="playground-header">
+          <span>🛠️ AIGA Compiler Command Builder</span>
+          <button class="btn btn-primary btn-sm" id="copyCmdBtn">Copy Command</button>
+        </div>
+
+        <div class="cli-options">
+          <label class="checkbox-pill"><input type="checkbox" id="flagNc" checked /> <code>-nc</code> (GUI / No Console)</label>
+          <label class="checkbox-pill"><input type="checkbox" id="flagCompress" /> <code>-compress</code> (UPX)</label>
+          <label class="checkbox-pill"><input type="checkbox" id="flagAdmin" /> <code>-admin</code></label>
+          <label class="checkbox-pill"><input type="checkbox" id="flagRun" checked /> <code>-run</code></label>
+          <label class="checkbox-pill"><input type="checkbox" id="flagIcon" /> <code>-icon game.ico</code></label>
+          <label class="checkbox-pill">
+            MaxWin:
+            <select id="flagMaxWin">
+              <option value="1" selected>1 (Safe Default)</option>
+              <option value="2">2</option>
+              <option value="5">5</option>
+              <option value="0">0 (Unlimited)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cmd-preview" id="cmdPreview">
+          aiga test.airs -o Game.exe -nc -maxwin 1 -run
+        </div>
+      </div>
+
+      <!-- AIR 1.4.0 Syntax Cards -->
+      <div class="feature-grid" style="margin-top: 24px;">
+        <div class="feature-item">
+          <h3>1. Variables, I/O &amp; Math</h3>
+          <p>
+            <code>var name = "Airs"</code><br/>
+            <code>ask("Your name: ", name)</code><br/>
+            <code>Write("Hi " + name)</code><br/>
+            <code>pow(2, 3)</code> • <code>Random(1, 100)</code><br/>
+            <code>KeepOpen()</code>
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>2. Conditions &amp; Loops</h3>
+          <p>
+            <code>if (score &gt;= 100) { ... }</code><br/>
+            <code>elseif (score &gt;= 50) { ... }</code><br/>
+            <code>loop (5) { i++ }</code><br/>
+            <code>while (count &lt;= 5) { ... }</code><br/>
+            <code>While (!CloseCommand) { ... }</code>
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>3. Display &amp; UI Widgets</h3>
+          <p>
+            <code>LoadLibrary(Render)</code><br/>
+            <code>var win = SetDisplay()</code><br/>
+            <code>win.BgColour = Rgb(20, 25, 40)</code><br/>
+            <code>drawLabel()</code> • <code>drawFrame()</code><br/>
+            <code>drawButton()</code> • <code>drawSlider()</code><br/>
+            <code>drawCheckBox()</code> • <code>drawProgressBar()</code>
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <h3>4. Effects, Input &amp; FX</h3>
+          <p>
+            <code>.addeffect(UICorner / UIGradient)</code><br/>
+            <code>MouseClicked(button)</code><br/>
+            <code>KeyDown(LEFT / RIGHT / SPACE)</code><br/>
+            <code>Collides(circle, button)</code><br/>
+            <code>SpawnParticles(x, y, 20, Rgb(...))</code><br/>
+            <code>PlaySound("sound.wav")</code>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

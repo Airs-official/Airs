@@ -1,226 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIRS — Official | Build Games in AIRS Language</title>
-<meta name="description" content="AIRS is a simple, fast language to build games. Write .airs file, compile with AIGA, ship Game.exe.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#070710;--card:#12121f;--line:#23233a;--pri:#7c5cff;--pri2:#00e5ff;--txt:#fff;--mut:#a7a7c2}
-body{background:var(--bg);color:var(--txt);font-family:Inter,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.container{max-width:1100px;margin:0 auto;padding:0 20px}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
-.logo span{width:36px;height:36px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;border-radius:10px;font-size:18px}
-.nav-links{display:flex;gap:24px;color:var(--mut);font-size:14px;font-weight:600}
-.nav-links a:hover{color:#fff}
-.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;border:none;cursor:pointer}
-.btn-ghost{background:#1a1a2e;border:1px solid var(--line);color:#fff}
-.hero{padding:140px 0 60px;text-align:center;position:relative}
-.hero:before{content:"";position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 70%);top:-100px;left:50%;transform:translateX(-50%);filter:blur(20px);z-index:-1}
-.badge{display:inline-block;background:#1a1a2e;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:12px;color:var(--mut);margin-bottom:20px}
-.badge b{color:#00ff9d}
-.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.02;font-weight:900;letter-spacing:-2px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:var(--mut);font-size:18px;max-width:620px;margin:20px auto 28px;line-height:1.6}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.code-box{background:#0d0d1a;border:1px solid var(--line);border-radius:16px;max-width:680px;margin:34px auto 0;text-align:left;overflow:hidden}
-.code-head{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
-.dot{width:11px;height:11px;border-radius:50%}
-.code-head small{margin-left:8px;color:var(--mut);font-family:JetBrains Mono}
-pre{padding:18px;font-family:JetBrains Mono;font-size:14px;line-height:1.7;overflow-x:auto;color:#d8d8ff;white-space:pre-wrap}
-pre .c{color:#6b6b8a}.g{color:#00ff9d}.y{color:#ffd166}.p{color:#7c5cff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:50px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
-.stat b{font-size:28px}.stat span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
-section{padding:60px 0}
-h2{font-size:36px;font-weight:900;letter-spacing:-1px;margin-bottom:12px}
-.sub{color:var(--mut);line-height:1.6;max-width:640px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{font-size:18px;margin:12px 0 8px}.card p{color:var(--mut);font-size:14px;line-height:1.6}
-.icon{font-size:28px}
-.install{background:linear-gradient(180deg,#12121f,#0a0a15);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.step{background:#0d0d1a;border:1px solid var(--line);border-radius:18px;padding:22px}
-.step b{font-size:32px;color:var(--pri)}
-.step h3{margin:10px 0 8px}.step p{color:var(--mut);font-size:14px;line-height:1.6}
-.cmd{background:#000;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:JetBrains Mono;font-size:13px;margin-top:12px;color:#00ff9d}
-.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.syntax-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
-.syntax-table th,.syntax-table td{border:1px solid var(--line);padding:12px 14px;text-align:left}
-.syntax-table th{background:#1a1a2e}
-.syntax-table td code{color:#00ff9d;font-family:JetBrains Mono}
-@media(max-width:800px){.grid,.steps,.stats,.example-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero{padding-top:120px}}
-@media(max-width:520px){.grid,.steps,.stats,.example-grid{grid-template-columns:1fr}}
-footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRS Official | AIR 1.4.0 Language &amp; Game Engine</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 2D Interactive Skyscraper City & Red Lightning Background -->
+  <canvas id="cityCanvas"></canvas>
 
-<nav><div class="container nav-in">
-  <a class="logo" href="#"><span>A</span> AIRS <small style="font-size:11px;color:#a7a7c2;font-weight:600;margin-top:4px">OFFICIAL</small></a>
-  <div class="nav-links"><a href="#features">Features</a><a href="#install">Install</a><a href="#code">Code</a><a href="#syntax">Syntax</a><a href="#aiga">AIGA</a><a href="#download">Download</a></div>
-  <a class="btn" href="https://github.com/Airs-official/airs/releases" target="_blank">Download Installer ↓</a>
-</div></nav>
-
-<header class="hero"><div class="container">
-  <div class="badge">✦ <b>v2.1.2 LIVE</b> &nbsp;•&nbsp; No Console • No Lag • MaxWin</div>
-  <h1>Build Games<br>with <em>AIRS Language</em></h1>
-  <p>AIRS is a simple, fast language for games. Write one <b style="color:#fff">.airs</b> file, compile with <b style="color:#fff">AIGA</b>, ship one <b style="color:#fff">Game.exe</b>. No setup. No compile hell.</p>
-  <div class="hero-btns">
-    <a class="btn" href="https://github.com/Airs-official/airs/releases" target="_blank">⬇ Download AIGA-Setup.exe</a>
-    <a class="btn btn-ghost" href="#code">See Code →</a>
-  </div>
-
-  <div class="code-box">
-    <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>Terminal — Windows</small></div>
-    <pre><span class="c"># 1. Install from Assets, open Terminal</span>
-<span class="g">airs -v</span>          <span class="c"># AIRS v1.0.0</span>
-<span class="g">aiga -version</span>    <span class="c"># AIGA v2.1.0</span>
-
-<span class="c"># 2. Build your game</span>
-<span class="y">aiga</span> game.airs <span class="p">-o</span> Game.exe <span class="p">-nc -maxwin 1</span>
-
-<span class="c"># 3. Run it</span>
-<span class="y">Game.exe</span></pre>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>2 Files</b><span>Only aiga + .airs needed</span></div>
-    <div class="stat"><b>1 Click</b><span>Installer adds PATH</span></div>
-    <div class="stat"><b>60s</b><span>Auto-kill if game hangs</span></div>
-    <div class="stat"><b>0 Console</b><span>With -nc, clean window</span></div>
-  </div>
-</div></header>
-
-<section id="features"><div class="container">
-  <h2>Why AIRS?</h2><p class="sub">Made for beginners who want to ship a real .exe game, not fight with compilers.</p>
-  <div class="grid">
-    <div class="card"><div class="icon">⚡</div><h3>Super Simple</h3><p>If you can write <b style="color:#fff">write</b> + <b style="color:#fff">ask</b>, you can make a game in AIRS. No C++, no engine setup.</p></div>
-    <div class="card"><div class="icon">📦</div><h3>One File Game</h3><p>Your whole game becomes one Game.exe. Send it to friends, they just double-click.</p></div>
-    <div class="card"><div class="icon">🎮</div><h3>Real Game Window</h3><p>With -nc, no black console. Only your game window opens. Clean, professional.</p></div>
-    <div class="card"><div class="icon">🛡️</div><h3>MaxWin Protection</h3><p>-maxwin 1 stops 10 windows stacking and freezing your PC. Safe by default.</p></div>
-    <div class="card"><div class="icon">🎨</div><h3>Custom Icon + Name</h3><p>Add your icon, app name, company, description with one command.</p></div>
-    <div class="card"><div class="icon">🪟</div><h3>Windows 10 / 11</h3><p>Built for Windows. Works on any Windows 10/11 PC, 64-bit.</p></div>
-  </div>
-</div></section>
-
-<section id="install" class="install"><div class="container">
-  <h2>Install in 30 Seconds</h2><p class="sub">No compile. No PATH setup by hand. Installer does everything.</p>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Download Installer</h3><p>Go to GitHub Releases → Assets → Download <b style="color:#fff">AIGA-Setup.exe</b></p><div class="cmd">⬇ AIGA-Setup.exe</div></div>
-    <div class="step"><b>02</b><h3>Install Language</h3><p>Run installer → Next → Install → Finish. It adds <b style="color:#fff">airs</b> + <b style="color:#fff">aiga</b> to PATH.</p><div class="cmd">Next → Install → Finish</div></div>
-    <div class="step"><b>03</b><h3>Verify in Terminal</h3><p>Open new Terminal and check versions.</p><div class="cmd">airs -v<br>aiga -version</div></div>
-  </div>
-  <p style="color:#a7a7c2;font-size:13px;margin-top:16px">If it says "not recognized", close terminal and open again — PATH needs refresh.</p>
-</div></section>
-
-<section id="code"><div class="container">
-  <h2>Your First Game</h2><p class="sub">Create <b style="color:#fff">game.airs</b> and paste this:</p>
-  <div class="example-grid">
-    <div class="code-box" style="margin:0">
-      <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>game.airs</small></div>
-      <pre><span class="c"># AIRS — My First Game</span>
-<span class="p">write</span> <span class="y">"Welcome to AIRS!"</span>
-<span class="p">ask</span>(<span class="y">"Enter your name: "</span>, name)
-<span class="p">write</span> <span class="y">"Hello, "</span>
-<span class="p">write</span> name
-
-<span class="p">let</span> score = <span class="y">0</span>
-<span class="p">loop</span> <span class="y">10</span> {
-  score = score + <span class="y">1</span>
-  <span class="p">write</span> score
-}
-<span class="p">write</span> <span class="y">"Game Over!"</span></pre>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <!-- Top Left: Login / Register (or Active Username) -->
+    <div class="auth-area" id="authArea">
+      <button class="btn btn-outline" id="openLoginBtn">Login</button>
+      <button class="btn btn-primary" id="openRegisterBtn">Register</button>
     </div>
-    <div class="code-box" style="margin:0">
-      <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>Terminal</small></div>
-      <pre><span class="c"># Build</span>
-<span class="g">aiga game.airs -o Game.exe -nc -maxwin 1</span>
 
-<span class="c"># Output</span>
-[AIGA] Done! -&gt; Game.exe
-[AIGA] No console, MaxWin: 1
+    <!-- Top Right: Storm Trigger + 3-Line Menu Button -->
+    <div class="topbar-right">
+      <button class="btn btn-outline btn-sm" id="strikeBtn" title="Trigger Red Lightning">⚡ Storm</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-<span class="c"># Run</span>
-<span class="y">Game.exe</span>  <span class="c"># Only game window, no console</span>
+  <!-- Slide-out Navigation Drawer -->
+  <aside class="nav-drawer" id="navDrawer">
+    <div class="drawer-header">
+      <span class="brand-tag">AIRS OFFICIAL</span>
+      <button class="close-drawer" id="closeDrawer">&times;</button>
+    </div>
 
-<span class="c"># What user sees</span>
-Welcome to AIRS!
-Enter your name: <span class="y">Ishant</span>
-Hello,
-Ishant
-1 2 3 4 5 6 7 8 9 10
-Game Over!</pre>
+    <nav class="drawer-groups">
+      <!-- Group 1: Codes -->
+      <div class="menu-group">
+        <h4>Codes</h4>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer">
+          Airs Coding Language ↗
+        </a>
+      </div>
+
+      <!-- Group 2: Docs -->
+      <div class="menu-group">
+        <h4>Docs</h4>
+        <a href="docs.html">AIR 1.4.0 Reference &amp; CLI Builder</a>
+      </div>
+
+      <!-- Group 3: About Us -->
+      <div class="menu-group">
+        <h4>About Us</h4>
+        <a href="about.html">Company Overview</a>
+      </div>
+
+      <!-- Group 4: Account and Security -->
+      <div class="menu-group">
+        <h4>Account and Security</h4>
+        <a href="account.html">Profile &amp; Security Settings</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Main Foreground Hero & Interactive AIR 1.4.0 Sandbox -->
+  <main class="hero-container">
+    <div class="glass-card hero-card" style="max-width: 1020px;">
+      <div class="badge">● AIR 1.4.0 ENGINE // CLICK SKY FOR LIGHTNING</div>
+      <h1>Build Games &amp; Apps with <span class="red-glow">AIRS Official</span></h1>
+      <p class="company-desc">
+        <strong>AIRS Official</strong> is an independent software engineering and game development studio building the <strong>AIR 1.4.0</strong> programming language and <strong>AIGA</strong> compiler. Write clean scripts with built-in 2D rendering, UI widgets, particle systems, and collision detection—then ship a standalone <strong>Game.exe</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+          Explore Airs Coding Language ↗
+        </a>
+        <a href="docs.html" class="btn btn-outline btn-lg">
+          AIR 1.4.0 Docs &amp; CLI
+        </a>
+      </div>
+
+      <!-- Interactive Live AIR 1.4.0 Sandbox -->
+      <div class="playground-box">
+        <div class="playground-header">
+          <span>⚡ Live AIR 1.4.0 Sandbox (<code>test.airs</code>)</span>
+          <div class="playground-controls">
+            <select id="presetSelect" class="preset-select">
+              <option value="gui">Preset: 2D GUI &amp; Game Window</option>
+              <option value="console">Preset: Console I/O, Math &amp; Loops</option>
+              <option value="game">Preset: Interactive Move &amp; Collide</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="runAirsBtn">▶ Compile &amp; Run</button>
+          </div>
+        </div>
+
+        <div class="playground-grid">
+          <textarea id="airsCodeInput" spellcheck="false"></textarea>
+
+          <div class="runtime-stack">
+            <!-- Live 2D SetDisplay() Render Window -->
+            <div class="display-wrapper" id="displayWrapper">
+              <div class="display-titlebar">
+                <span id="displayTitleText">Airs 1.4.0 - Showcase</span>
+                <span class="fps-badge">60 FPS</span>
+              </div>
+              <canvas id="airRenderCanvas" width="440" height="250"></canvas>
+            </div>
+
+            <!-- Live Write() & ask() Console -->
+            <div class="terminal-output" id="airsOutput">
+              <div class="term-hint">// Click "Compile &amp; Run" to execute AIR 1.4.0 code...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid" style="margin-top: 24px;">
+        <div class="feature-item">
+          <h3>🖥️ Built-in 2D Render API</h3>
+          <p>Create windows with <code>SetDisplay()</code>, <code>Rgb()</code>, <code>drawFrame()</code>, <code>drawButton()</code>, sliders, and gradients.</p>
+        </div>
+        <div class="feature-item">
+          <h3>🎮 Game Loop &amp; Physics</h3>
+          <p>Native <code>While (!CloseCommand)</code> loops with <code>KeyDown()</code>, <code>MouseClicked()</code>, <code>Collides()</code>, and <code>SpawnParticles()</code>.</p>
+        </div>
+        <div class="feature-item">
+          <h3>📦 One-Command .EXE</h3>
+          <p>Compile with <strong>AIGA</strong> using <code>-nc</code> and <code>-maxwin 1</code> to ship fast Windows executables.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login / Register Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="glass-card modal-box">
+      <button class="close-modal" id="closeModal">&times;</button>
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="tabLogin">Login</button>
+        <button class="tab-btn" id="tabRegister">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome Back</h2>
+        <p class="form-sub">Sign in to your AIRS Official account</p>
+        <label>Username or Email</label>
+        <input type="text" id="loginUser" required placeholder="Enter username" />
+        <label>Password</label>
+        <input type="password" id="loginPass" required placeholder="••••••••" />
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Create Account</h2>
+        <p class="form-sub">Join the AIRS Official developer network</p>
+        <label>Username</label>
+        <input type="text" id="regUser" required placeholder="Choose a handle" />
+        <label>Email</label>
+        <input type="email" id="regEmail" required placeholder="you@example.com" />
+        <label>Password</label>
+        <input type="password" id="regPass" required minlength="4" placeholder="Create password" />
+        <p class="form-error" id="regError"></p>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
     </div>
   </div>
-</div></section>
 
-<section id="syntax"><div class="container">
-  <h2>AIRS Syntax — Cheat Sheet</h2>
-  <p class="sub">Only 2 I/O commands you need. No print, no input.</p>
-  <table class="syntax-table">
-    <tr><th>What</th><th>AIRS Code</th><th>Other Language</th></tr>
-    <tr><td>Show text</td><td><code>write "Hello!"</code></td><td>print("Hello!")</td></tr>
-    <tr><td>Show variable</td><td><code>write name</code></td><td>print(name)</td></tr>
-    <tr><td>Ask user</td><td><code>ask("Enter name: ", name)</code></td><td>input("Enter name: ")</td></tr>
-    <tr><td>Ask number</td><td><code>ask("Age: ", age)</code></td><td>int(input("Age: "))</td></tr>
-    <tr><td>Variable</td><td><code>let score = 0</code></td><td>score = 0</td></tr>
-    <tr><td>Loop</td><td><code>loop 10 { ... }</code></td><td>for i in range(10)</td></tr>
-  </table>
-  <div class="code-box" style="max-width:100%;margin-top:20px">
-    <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>ask() example — game.airs</small></div>
-    <pre><span class="p">write</span> <span class="y">"Guess the number!"</span>
-<span class="p">ask</span>(<span class="y">"Your guess: "</span>, guess)
-<span class="p">write</span> <span class="y">"You guessed: "</span>
-<span class="p">write</span> guess</pre>
-  </div>
-</div></section>
-
-<section id="aiga"><div class="container">
-  <h2>AIGA Compiler — All Flags</h2>
-  <div class="code-box" style="max-width:100%">
-    <div class="code-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><small>aiga --help</small></div>
-    <pre>aiga game.airs -o Game.exe -icon game.ico -nc -maxwin 2 -compress -admin -run
-
--o &lt;file&gt;       Output exe name
--icon &lt;file&gt;    .ico icon
--nc              No console (GUI)
--c               Show console
--maxwin &lt;int&gt;   Max windows (0-10, default 1)
--compress        Compress with UPX
--admin           Require Administrator
--run             Run after build
--name &lt;name&gt;    App name
--company &lt;name&gt; Company name
--desc &lt;text&gt;   Description
--debug           Debug build
--v               Verbose logs
--version         Show version</pre>
-  </div>
-</div></section>
-
-<section id="download" style="text-align:center"><div class="container">
-  <h2 style="font-size:44px">Start Building Today</h2>
-  <p class="sub" style="margin:0 auto">Download installer, run <b style="color:#fff">airs -v</b> and <b style="color:#fff">aiga -version</b>, and ship your first Game.exe in 1 minute.</p>
-  <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a class="btn" style="padding:14px 28px;font-size:16px" href="https://github.com/Airs-official/airs/releases" target="_blank">⬇ Download AIGA-Setup.exe</a>
-    <a class="btn btn-ghost" style="padding:14px 28px" href="https://github.com/Airs-official/airs" target="_blank">⭐ GitHub</a>
-  </div>
-  <p style="color:#a7a7c2;font-size:13px;margin-top:16px">Windows 10 / 11 • 64-bit • Free</p>
-</div></section>
-
-<footer><div class="container foot">
-  <div><b style="color:#fff">AIRS</b> — Official Project • Made for game makers</div>
-  <div><a href="#install">Install</a> &nbsp;•&nbsp; <a href="#code">Docs</a> &nbsp;•&nbsp; <a href="https://github.com/Airs-official/airs" target="_blank">GitHub</a></div>
-  <div>© 2026 AIRS Official. All rights reserved.</div>
-</div></footer>
-
+  <script src="app.js"></script>
 </body>
 </html>

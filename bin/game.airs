@@ -7,7 +7,6 @@ mainWindow.Title = "Air Engine Demo"
 mainWindow.Size = (800, 600)
 mainWindow.BgColour = Rgb(25, 25, 35)
 mainWindow.Resizable = false
-SetMaxFps(10000)
 
 // Set starting coordinates (keep "xpos" exact so Position.x += updates it)
 var xpos = 50
@@ -20,12 +19,7 @@ playerBox.Position = (xpos, ypos)
 playerBox.corner = round
 
 // Create the FPS counter label
-fpsCounter = drawLabel()
-fpsCounter.Font = Arial
-fpsCounter.FontSize = 20
-fpsCounter.BgTransparency = 100
-fpsCounter.Text = GetFps()
-fpsCounter.Position = (10, 50)
+
 
 // Create the on-screen title label
 statusLabel = drawLabel()

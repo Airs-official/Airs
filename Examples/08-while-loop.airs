@@ -1,8 +1,41 @@
-// Lesson 8: While loop
-var number = 1
 
-while (number <= 5) {
-    Write("Number: " + number)
-    number++
+# AIRS LOOP DEMO
+
+Write("===== FIXED LOOP =====")
+
+i = 1
+
+loop (5) {
+    Write(i)
+    i++
 }
-KeepOpen()
+
+Write("===== WHILE LOOP =====")
+
+count = 1
+
+while (count <= 5) {
+    Write(count)
+    count++
+}
+
+Write("===== NESTED LOOPS =====")
+
+outer = 1
+
+loop (200000) {
+    Write("Outer iteration")
+    Write(outer)
+
+    inner = 1
+
+    loop (3) {
+        Write(inner)
+        inner++
+    }
+
+    outer++
+}
+
+Write("===== COMPLETE =====")
+

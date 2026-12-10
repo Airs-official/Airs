@@ -41,6 +41,7 @@ button.Position = (300,350)
 button.Size = (250,60)
 button.Text = "Start"
 button.BgColour = Rgb(0,150,255)
+
 while (!CloseCommand) {
     
 }

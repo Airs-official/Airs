@@ -244,4 +244,4 @@ Destroy(circle)
 Write("================================")
 Write("AIR SHOWCASE FINISHED")
 Write("================================")
-KeepOpen()
+

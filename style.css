@@ -586,6 +586,30 @@ margin-bottom: 8px;
 .hidden {
 display: none;
 }
+4/* AIR AI Project Link in Drawer */
+.project-link {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 30, 56, 0.12) !important;
+  border: 1px solid rgba(255, 30, 56, 0.5) !important;
+  font-weight: 700;
+}
+
+.project-link:hover {
+  background: rgba(255, 30, 56, 0.25) !important;
+  box-shadow: 0 0 15px rgba(255, 30, 56, 0.35);
+}
+
+.badge-new {
+  background: #ff1e38;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
 @media (max-width: 780px) {
 .playground-grid {
 grid-template-columns: 1fr;

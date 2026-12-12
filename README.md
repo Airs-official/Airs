@@ -148,7 +148,7 @@ All UI widgets (`DrawButton()`, `DrawSlider()`, `DrawFrame()`, `DrawLabel()`) su
 
 ## Documentation & Links
 
-* **Official Website:** [airs-official.github.io](https://github.io)
+* **Official Website:** [airs-official.github.io](https://airs-official.github.io)
 * **Examples:** Check the [`Examples/`](./Examples) folder for runnable `.airs` scripts.
 * **Web Docs:** Open [`docs.html`](./docs.html) for interactive documentation.
 * 

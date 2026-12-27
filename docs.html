@@ -1,148 +1,572 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIR 1.4.0 Docs | AIRS Official</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIRS 1.5.0 Documentation | AIRS Official</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.docs-wrap{max-width:1000px;margin:30px auto;padding:16px}
+.docs-section{margin-top:24px;padding:22px;border-radius:16px}
+.docs-section h2{margin-top:0}
+.syntax-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.syntax-card{padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(10,15,25,.3)}
+.syntax-card h3{margin-top:0}
+pre{overflow-x:auto;padding:14px;border-radius:10px;background:rgba(0,0,0,.35)}
+pre code{font-family:Consolas,monospace}
+.doc-note{opacity:.85;line-height:1.7}
+.toc{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.toc a{padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:20px;text-decoration:none}
+.flag-table{width:100%;border-collapse:collapse}
+.flag-table th,.flag-table td{text-align:left;padding:11px;border-bottom:1px solid rgba(255,255,255,.15)}
+.flag-table code{white-space:nowrap}
+.cmd-preview{padding:15px;background:#111;border-radius:8px;overflow-x:auto;white-space:pre}
+</style>
 </head>
 <body>
-  <canvas id="cityCanvas"></canvas>
 
-  <header class="topbar">
-    <div class="auth-area" id="authArea">
-      <a href="index.html" class="btn btn-outline">← Home</a>
-    </div>
-    <div class="topbar-right">
-      <button class="btn btn-outline btn-sm" id="strikeBtn" title="Trigger Red Lightning">⚡ Storm</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+<canvas id="cityCanvas"></canvas>
 
-  <aside class="nav-drawer" id="navDrawer">
-    <div class="drawer-header">
-      <span class="brand-tag">AIRS OFFICIAL</span>
-      <button class="close-drawer" id="closeDrawer">&times;</button>
-    </div>
-    <nav class="drawer-groups">
-      <div class="menu-group">
-        <h4>Codes</h4>
-        <a href="https://github.com/Airs-official/Airs/releases" target="_blank" rel="noopener noreferrer">Airs Coding Language ↗</a>
-      </div>
-      <div class="menu-group">
-        <h4>Docs</h4>
-        <a href="docs.html" class="active-link">AIR 1.4.0 Reference &amp; CLI Builder</a>
-      </div>
-      <div class="menu-group">
-        <h4>About Us</h4>
-        <a href="about.html">Company Overview</a>
-      </div>
-      <div class="menu-group">
-        <h4>Account and Security</h4>
-        <a href="account.html">Profile &amp; Security Settings</a>
-      </div>
-            <!-- Group 5: Projects -->
-      <div class="menu-group">
-        <h4>Projects</h4>
-        <a href="https://airs-official.github.io/Air-ai" target="_blank" rel="noopener noreferrer" class="project-link">
-          <span>🤖 AIR AI</span>
-          <span class="badge-new">NEW</span>
-        </a>
-      </div>
-    </nav>
-  </aside>
-  <div class="backdrop" id="backdrop"></div>
+<header class="topbar">
+<div class="auth-area" id="authArea">
+<a href="index.html" class="btn btn-outline">← Home</a>
+</div>
+<div class="topbar-right">
+<button class="btn btn-outline btn-sm" id="strikeBtn">⚡ Storm</button>
+<button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
 
-  <main class="hero-container">
-    <div class="glass-card hero-card" style="max-width: 960px;">
-      <div class="badge">● AIR 1.4.0 DOCUMENTATION</div>
-      <h1>AIR 1.4.0 <span class="red-glow">Language &amp; Compiler</span></h1>
-      <p class="company-desc">
-        Complete syntax reference for <strong>AIR 1.4.0</strong> plus an interactive <strong>AIGA</strong> command builder.
-      </p>
+<aside class="nav-drawer" id="navDrawer">
+<div class="drawer-header">
+<span class="brand-tag">AIRS OFFICIAL</span>
+<button class="close-drawer" id="closeDrawer">&times;</button>
+</div>
+<nav class="drawer-groups">
 
-      <!-- Interactive CLI Builder -->
-      <div class="playground-box">
-        <div class="playground-header">
-          <span>🛠️ AIGA Compiler Command Builder</span>
-          <button class="btn btn-primary btn-sm" id="copyCmdBtn">Copy Command</button>
-        </div>
+<div class="menu-group">
+<h4>Codes</h4>
+<a href="https://github.com/Airs-official/Airs/releases" target="_blank" rel="noopener noreferrer">Airs Coding Language ↗</a>
+</div>
 
-        <div class="cli-options">
-          <label class="checkbox-pill"><input type="checkbox" id="flagNc" checked /> <code>-nc</code> (GUI / No Console)</label>
-          <label class="checkbox-pill"><input type="checkbox" id="flagCompress" /> <code>-compress</code> (UPX)</label>
-          <label class="checkbox-pill"><input type="checkbox" id="flagAdmin" /> <code>-admin</code></label>
-          <label class="checkbox-pill"><input type="checkbox" id="flagRun" checked /> <code>-run</code></label>
-          <label class="checkbox-pill"><input type="checkbox" id="flagIcon" /> <code>-icon game.ico</code></label>
-          <label class="checkbox-pill">
-            MaxWin:
-            <select id="flagMaxWin">
-              <option value="1" selected>1 (Safe Default)</option>
-              <option value="2">2</option>
-              <option value="5">5</option>
-              <option value="0">0 (Unlimited)</option>
-            </select>
-          </label>
-        </div>
+<div class="menu-group">
+<h4>Docs</h4>
+<a href="docs.html" class="active-link">AIRS 1.5.0 Language Reference</a>
+</div>
 
-        <div class="cmd-preview" id="cmdPreview">
-          aiga test.airs -o Game.exe -nc -maxwin 1 -run
-        </div>
-      </div>
+<div class="menu-group">
+<h4>About Us</h4>
+<a href="about.html">Company Overview</a>
+</div>
 
-      <!-- AIR 1.4.0 Syntax Cards -->
-      <div class="feature-grid" style="margin-top: 24px;">
-        <div class="feature-item">
-          <h3>1. Variables, I/O &amp; Math</h3>
-          <p>
-            <code>var name = "Airs"</code><br/>
-            <code>ask("Your name: ", name)</code><br/>
-            <code>Write("Hi " + name)</code><br/>
-            <code>pow(2, 3)</code> • <code>Random(1, 100)</code><br/>
-            <code>KeepOpen()</code>
-          </p>
-        </div>
+<div class="menu-group">
+<h4>Account and Security</h4>
+<a href="account.html">Profile &amp; Security Settings</a>
+</div>
 
-        <div class="feature-item">
-          <h3>2. Conditions &amp; Loops</h3>
-          <p>
-            <code>if (score &gt;= 100) { ... }</code><br/>
-            <code>elseif (score &gt;= 50) { ... }</code><br/>
-            <code>loop (5) { i++ }</code><br/>
-            <code>while (count &lt;= 5) { ... }</code><br/>
-            <code>While (!CloseCommand) { ... }</code>
-          </p>
-        </div>
+<div class="menu-group">
+<h4>Projects</h4>
+<a href="https://airs-official.github.io/Air-ai" target="_blank" rel="noopener noreferrer" class="project-link">
+<span>🤖 AIR AI</span><span class="badge-new">NEW</span>
+</a>
+</div>
 
-        <div class="feature-item">
-          <h3>3. Display &amp; UI Widgets</h3>
-          <p>
-            <code>LoadLibrary(Render)</code><br/>
-            <code>var win = SetDisplay()</code><br/>
-            <code>win.BgColour = Rgb(20, 25, 40)</code><br/>
-            <code>drawLabel()</code> • <code>drawFrame()</code><br/>
-            <code>drawButton()</code> • <code>drawSlider()</code><br/>
-            <code>drawCheckBox()</code> • <code>drawProgressBar()</code>
-          </p>
-        </div>
+</nav>
+</aside>
 
-        <div class="feature-item">
-          <h3>4. Effects, Input &amp; FX</h3>
-          <p>
-            <code>.addeffect(UICorner / UIGradient)</code><br/>
-            <code>MouseClicked(button)</code><br/>
-            <code>KeyDown(LEFT / RIGHT / SPACE)</code><br/>
-            <code>Collides(circle, button)</code><br/>
-            <code>SpawnParticles(x, y, 20, Rgb(...))</code><br/>
-            <code>PlaySound("sound.wav")</code>
-          </p>
-        </div>
-      </div>
-    </div>
-  </main>
+<div class="backdrop" id="backdrop"></div>
 
-  <script src="app.js"></script>
+<main class="hero-container">
+<div class="glass-card hero-card" style="max-width:1000px">
+
+<div class="badge">● AIRS RUNTIME 1.5.0 DOCUMENTATION</div>
+
+<h1>AIRS 1.5.0 <span class="red-glow">Language Reference</span></h1>
+
+<p class="company-desc">
+Complete language syntax, runtime functions, modules,
+graphics, input handling and AIGA compiler documentation.
+</p>
+
+<p class="doc-note">
+This reference documents the Airs 1.5.0 runtime.
+Some APIs depend on the installed runtime modules and platform.
+Use the examples supplied with your Airs release to verify
+the exact function signatures.
+</p>
+
+<nav class="toc">
+<a href="#basics">Basics</a>
+<a href="#conditions">Conditions &amp; Loops</a>
+<a href="#functions">Functions</a>
+<a href="#arrays">Arrays</a>
+<a href="#modules">Modules</a>
+<a href="#files">Files</a>
+<a href="#runtime">Runtime</a>
+<a href="#graphics">Graphics</a>
+<a href="#input">Input &amp; Effects</a>
+<a href="#aiga">AIGA</a>
+</nav>
+
+</div>
+
+<!-- BASICS -->
+<section class="glass-card docs-section" id="basics">
+<h2>1. Variables, Input, Output &amp; Mathematics</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>Variables</h3>
+<pre><code>var name = "Airs"
+var score = 100
+var enabled = true</code></pre>
+<p>Declare variables using <code>var</code>.</p>
+</div>
+
+<div class="syntax-card">
+<h3>Output</h3>
+<pre><code>Write("Hello Airs")
+Write("Welcome to AIRS")</code></pre>
+<p>Displays output in the console.</p>
+</div>
+
+<div class="syntax-card">
+<h3>Input</h3>
+<pre><code>var name = ""
+ask("Your name: ", name)
+Write("Hello " + name)</code></pre>
+<p>Requests user input and stores the response.</p>
+</div>
+
+<div class="syntax-card">
+<h3>Mathematics</h3>
+<pre><code>var total = 10 + 5
+var result = pow(2, 3)
+var randomValue = Random(1, 100)</code></pre>
+<p>Arithmetic and utility functions.</p>
+</div>
+
+</div>
+</section>
+
+<!-- CONDITIONS -->
+<section class="glass-card docs-section" id="conditions">
+<h2>2. Conditions and Loops</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>If / Elseif</h3>
+<pre><code>if (score >= 100) {
+    Write("Excellent")
+}
+elseif (score >= 50) {
+    Write("Good")
+}</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Counted Loop</h3>
+<pre><code>loop (5) {
+    Write("Repeated")
+}</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>For Loop</h3>
+<pre><code>for (var i = 0; i < 5; i++) {
+    Write(i)
+}</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>While Loop</h3>
+<pre><code>while (count <= 5) {
+    count++
+}</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Legacy While Loop</h3>
+<pre><code>While (!CloseCommand) {
+    // Loop body
+}</code></pre>
+<p>Legacy loop syntax retained for compatibility.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FUNCTIONS -->
+<section class="glass-card docs-section" id="functions">
+<h2>3. User-Defined Functions</h2>
+<p>
+Airs 1.5.0 supports user-defined functions, function calls
+and returned values.
+</p>
+
+<div class="syntax-card">
+<h3>Function features</h3>
+<ul>
+<li>Define reusable functions.</li>
+<li>Pass arguments to functions.</li>
+<li>Call functions from scripts.</li>
+<li>Return values to the caller.</li>
+<li>Use nested function calls where supported.</li>
+</ul>
+<p class="doc-note">
+See the function examples included with the matching Airs release
+for the exact declaration and return syntax.
+</p>
+</div>
+</section>
+
+<!-- ARRAYS -->
+<section class="glass-card docs-section" id="arrays">
+<h2>4. Arrays</h2>
+<p>
+Airs supports array storage, element access and element modification.
+</p>
+
+<div class="syntax-grid">
+<div class="syntax-card">
+<h3>Array capabilities</h3>
+<ul>
+<li>Store multiple values.</li>
+<li>Read array elements.</li>
+<li>Modify existing elements.</li>
+<li>Use arrays in supported expressions.</li>
+</ul>
+</div>
+
+<div class="syntax-card">
+<h3>Feature test example</h3>
+<pre><code>// Array feature test
+// See Examples directory
+// for the exact array syntax.</code></pre>
+</div>
+</div>
+</section>
+
+<!-- MODULES -->
+<section class="glass-card docs-section" id="modules">
+<h2>5. Modules and Libraries</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>LoadLibrary</h3>
+<pre><code>LoadLibrary(Render)</code></pre>
+<p>Loads a supported runtime library.</p>
+</div>
+
+<div class="syntax-card">
+<h3>AIRM Modules</h3>
+<p>
+Airs supports separately packaged <code>.airm</code> modules
+through its module-loading mechanism.
+</p>
+<p>
+An AIRM module is not an ordinary <code>import</code> statement.
+</p>
+</div>
+
+<div class="syntax-card">
+<h3>Available module families</h3>
+<ul>
+<li>Console</li>
+<li>File</li>
+<li>Iterative</li>
+<li>Math</li>
+<li>Render</li>
+<li>System</li>
+</ul>
+<p>Availability depends on the installed runtime build.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FILES -->
+<section class="glass-card docs-section" id="files">
+<h2>6. File Operations</h2>
+<p>
+The File module provides file-related functionality.
+Its exact function names and arguments should be taken
+from the File module examples shipped with the runtime.
+</p>
+</section>
+
+<!-- RUNTIME -->
+<section class="glass-card docs-section" id="runtime">
+<h2>7. Runtime Functions</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>KeepOpen</h3>
+<pre><code>KeepOpen()</code></pre>
+<p>Requests that the console remain open.</p>
+</div>
+
+<div class="syntax-card">
+<h3>SetMaxFps</h3>
+<pre><code>SetMaxFps(60)</code></pre>
+<p>Sets the target maximum frame rate where supported.</p>
+</div>
+
+<div class="syntax-card">
+<h3>Random</h3>
+<pre><code>Random(1, 100)</code></pre>
+<p>Generates a random value in the supplied range.</p>
+</div>
+
+<div class="syntax-card">
+<h3>Power</h3>
+<pre><code>pow(2, 3)</code></pre>
+<p>Calculates a power.</p>
+</div>
+
+</div>
+</section>
+
+<!-- GRAPHICS -->
+<section class="glass-card docs-section" id="graphics">
+<h2>8. Display and Graphics</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>Create Display</h3>
+<pre><code>LoadLibrary(Render)
+
+var win = SetDisplay()
+win.BgColour = Rgb(20, 25, 40)</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Drawing Functions</h3>
+<pre><code>drawLabel()
+drawFrame()
+drawButton()
+drawSlider()
+drawCheckBox()
+drawProgressBar()</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Particle Effects</h3>
+<pre><code>SpawnParticles(
+    x,
+    y,
+    20,
+    Rgb(255, 80, 80)
+)</code></pre>
+</div>
+
+</div>
+
+<p class="doc-note">
+Rendering functions depend on the Render module and platform.
+Windows rendering APIs are not automatically available on Android.
+</p>
+</section>
+
+<!-- INPUT -->
+<section class="glass-card docs-section" id="input">
+<h2>9. Input, Collision and Effects</h2>
+
+<div class="syntax-grid">
+
+<div class="syntax-card">
+<h3>Mouse</h3>
+<pre><code>MouseClicked(button)</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Keyboard</h3>
+<pre><code>KeyDown(LEFT)
+KeyDown(RIGHT)
+KeyDown(SPACE)</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Collision</h3>
+<pre><code>Collides(circle, button)</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>UI Effects</h3>
+<pre><code>object.addeffect(UICorner)
+object.addeffect(UIGradient)</code></pre>
+</div>
+
+<div class="syntax-card">
+<h3>Sound</h3>
+<pre><code>PlaySound("sound.wav")</code></pre>
+</div>
+
+</div>
+</section>
+
+<!-- AIGA -->
+<section class="glass-card docs-section" id="aiga">
+<h2>10. AIGA Compiler Reference</h2>
+
+<p>
+AIGA packages Airs programs and required runtime files
+into distributable executables.
+</p>
+
+<div class="playground-box">
+<div class="playground-header">
+<span>🛠️ AIGA Compiler Command Builder</span>
+<button class="btn btn-primary btn-sm" id="copyCmdBtn">Copy Command</button>
+</div>
+
+<div class="cli-options">
+
+<label class="checkbox-pill">
+<input type="checkbox" id="flagNc" checked>
+<code>-nc</code>
+</label>
+
+<label class="checkbox-pill">
+<input type="checkbox" id="flagCompress">
+<code>-compress</code>
+</label>
+
+<label class="checkbox-pill">
+<input type="checkbox" id="flagAdmin">
+<code>-admin</code>
+</label>
+
+<label class="checkbox-pill">
+<input type="checkbox" id="flagRun" checked>
+<code>-run</code>
+</label>
+
+<label class="checkbox-pill">
+<input type="checkbox" id="flagIcon">
+<code>-icon</code>
+</label>
+
+<label class="checkbox-pill">
+MaxWin:
+<select id="flagMaxWin">
+<option value="1" selected>1</option>
+<option value="2">2</option>
+<option value="5">5</option>
+<option value="0">0</option>
+</select>
+</label>
+
+</div>
+
+<div class="cmd-preview" id="cmdPreview">
+aiga test.airs -o Game.exe -nc -maxwin 1 -run
+</div>
+</div>
+
+<table class="flag-table">
+<thead>
+<tr><th>Option</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>-o</code></td><td>Specify output executable.</td></tr>
+<tr><td><code>-icon</code></td><td>Set executable icon.</td></tr>
+<tr><td><code>-nc</code></td><td>No console option.</td></tr>
+<tr><td><code>-c</code></td><td>Compiler option; check installed help for exact behavior.</td></tr>
+<tr><td><code>-maxwin</code></td><td>Maximum window setting.</td></tr>
+<tr><td><code>-compress</code></td><td>Enable compression.</td></tr>
+<tr><td><code>-admin</code></td><td>Request administrator privileges.</td></tr>
+<tr><td><code>-run</code></td><td>Run after packaging.</td></tr>
+<tr><td><code>-keep</code></td><td>Keep generated files as supported by the version.</td></tr>
+<tr><td><code>-hide</code></td><td>Hide option.</td></tr>
+<tr><td><code>-name</code></td><td>Executable name metadata.</td></tr>
+<tr><td><code>-company</code></td><td>Company metadata.</td></tr>
+<tr><td><code>-desc</code></td><td>Description metadata.</td></tr>
+<tr><td><code>-debug</code></td><td>Debug output.</td></tr>
+<tr><td><code>-verbose</code></td><td>Verbose output.</td></tr>
+</tbody>
+</table>
+
+<h3>Example</h3>
+<pre><code>aiga test.airs -o Game.exe -nc -maxwin 1 -run</code></pre>
+
+<p class="doc-note">
+AIGA options can vary between versions.
+Use the installed AIGA help output as the authority for exact arguments.
+</p>
+</section>
+
+<!-- EXAMPLES -->
+<section class="glass-card docs-section">
+<h2>11. Examples and Compatibility</h2>
+
+<ul>
+<li>Use examples supplied with the same Airs release.</li>
+<li>Runtime modules must be installed before their functions can be used.</li>
+<li>Rendering and input support can differ by platform.</li>
+<li>Check the installed compiler version when debugging syntax errors.</li>
+</ul>
+
+<p class="doc-note">
+Documentation version: AIRS 1.5.0.
+</p>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+(() => {
+const get = id => document.getElementById(id);
+const preview = get("cmdPreview");
+
+function updateCommand() {
+    const args = ["aiga", "test.airs", "-o", "Game.exe"];
+
+    if (get("flagNc").checked) args.push("-nc");
+    if (get("flagCompress").checked) args.push("-compress");
+    if (get("flagAdmin").checked) args.push("-admin");
+
+    if (get("flagIcon").checked) {
+        args.push("-icon", "game.ico");
+    }
+
+    args.push("-maxwin", get("flagMaxWin").value);
+
+    if (get("flagRun").checked) args.push("-run");
+
+    preview.textContent = args.join(" ");
+}
+
+document.querySelectorAll(".cli-options input, .cli-options select")
+.forEach(element => {
+    element.addEventListener("change", updateCommand);
+});
+
+get("copyCmdBtn").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(preview.textContent);
+        get("copyCmdBtn").textContent = "Copied!";
+        setTimeout(() => {
+            get("copyCmdBtn").textContent = "Copy Command";
+        }, 1500);
+    } catch (error) {
+        get("copyCmdBtn").textContent = "Copy failed";
+    }
+});
+
+updateCommand();
+})();
+</script>
+
 </body>
 </html>

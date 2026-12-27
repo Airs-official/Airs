@@ -1,7 +1,0 @@
-// Lesson 2: Variables
-var name = "Alex"
-var age = 15
-
-Write("My name is " + name)
-Write("My age is " + age)
-KeepOpen()

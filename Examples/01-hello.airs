@@ -1,4 +1,0 @@
-// Lesson 1: Your first AIR program
-Write("Hello, World!")
-Write("Welcome to AIR!")
-KeepOpen()
